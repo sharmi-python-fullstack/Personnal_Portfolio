@@ -164,8 +164,15 @@ function Hero() {
           <div className="relative animate-float overflow-hidden rounded-[2.2rem] border-2 border-white/20 bg-forest-900">
             <img src={PHOTO_URL} alt="Sharmila Banu J.H." className="aspect-[4/5] w-full object-cover object-[50%_35%]" />
           </div>
-          <motion.div animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="glass absolute -bottom-4 -left-6 flex items-center gap-2 rounded-2xl px-4 py-2 text-sm text-white shadow-xl">
+          <motion.div animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="hidden">
             <Code2 size={16} className="text-brand-300" /> Python · MySQL
+          </motion.div>
+          <motion.div animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="glass absolute -bottom-8 -left-6 flex max-w-64 items-start gap-2 rounded-2xl px-4 py-2.5 text-white shadow-xl">
+            <Code2 size={18} className="mt-0.5 shrink-0 text-brand-300" />
+            <div>
+              <p className="text-sm font-semibold leading-5">AI Python Full-Stack Developer</p>
+              <p className="text-xs text-slate-300">Software Developer — Python</p>
+            </div>
           </motion.div>
           <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 5 }} className="glass absolute -right-4 top-8 flex items-center gap-2 rounded-2xl px-4 py-2 text-sm text-white shadow-xl">
             <Sparkles size={16} className="text-amber-300" /> 98%+ pass rate
