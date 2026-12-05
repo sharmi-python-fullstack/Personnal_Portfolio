@@ -101,6 +101,29 @@ export const projects = [
     gradient: 'from-red-800/80 via-rose-800/70 to-red-900/80',
     icon: 'utensils',
   },
+  {
+    title: 'Portfolio Generator',
+    tag: 'Vercel Deployment',
+    desc: 'A live portfolio-generator application, deployed on Vercel.',
+    url: 'https://day75-portfoliogenerator.vercel.app/',
+    gradient: 'from-violet-600/80 via-purple-600/70 to-indigo-700/80',
+    icon: 'file',
+  },
+]
+
+export const renderProjects = [
+  { title: 'Resume Builder', tag: 'Live on Render', url: 'https://day-73-resume-builder.onrender.com/' },
+  { title: 'Construction Project', tag: 'Live on Render', url: 'https://construction-project-day63-64-65.onrender.com/' },
+  { title: 'E-Commerce Store', tag: 'Live on Render', url: 'https://day69-70-71-ecommerce.onrender.com/#shop' },
+  { title: 'Shoe E-Commerce', tag: 'Live on Render', url: 'https://shoe-ecommerce-djangoproject.onrender.com/' },
+  { title: 'Shaaz Ethnicwear', tag: 'Live on Render', url: 'https://shaaz-ethnicwear.onrender.com/' },
+  { title: 'Hane Pharmacy', tag: 'Live on Render', url: 'https://hane-pharmacy-1.onrender.com/' },
+  { title: 'Luma Gatherings', tag: 'Live on Render', url: 'https://luma-gatherings-web.onrender.com/' },
+  { title: 'Chat Support System', tag: 'Live on Render', url: 'https://chat-support-system-it5g.onrender.com' },
+  { title: 'EduTrack SMS', tag: 'Live on Render', url: 'https://day-83-84-85-edutrack-sms.onrender.com' },
+  { title: 'CourseCraft', tag: 'Live on Render', url: 'https://day88-89-90-coursecraft.onrender.com' },
+  { title: 'FinTrack Accounting', tag: 'Live on Render', url: 'https://fintrack-accounting-day-80-81-82.onrender.com' },
+  { title: 'SkillBoost LMS', tag: 'Live on Render', url: 'https://day76-79skillboost-lms.onrender.com/' },
 ]
 
 // Public repositories from github.com/sharmi-python-fullstack, checked on 5 December 2026.
@@ -188,4 +211,7 @@ export const highlights = [
   'Selected for a Technical Support Engineer role at CSS Corp (now Movate) through on-campus placement in 2011.',
   'Self-taught Python and MySQL out of passion, then turned that skill into a 14-year teaching career.',
   'TechBox 247 on YouTube offers free Python tutorials to CBSE students and beginners.',
+  'Completed AI Python Full-Stack Development training, gaining practical front-end, back-end, database and deployment skills.',
+  'Completed a five-month integrated internship, contributing to industry-oriented full-stack Python applications.',
+  'Built responsive landing pages and e-commerce applications, from requirements through deployment on Vercel and Render.',
 ]
