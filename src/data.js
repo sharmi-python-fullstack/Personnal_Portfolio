@@ -1,15 +1,23 @@
 const base = import.meta.env.BASE_URL
 
 export const RESUME_URL = `${base}Sharmila_Resume_2026.pdf`
-export const PHOTO_URL = `${base}profile.jpg`
+export const PHOTO_URL = `${base}profile-ghibli.png`
 export const GITHUB_PROFILE_URL = 'https://github.com/sharmi-python-fullstack'
 
 export const profile = {
   name: 'Sharmila Banu J.H.',
   email: 'sharminelofar786@gmail.com',
-  roles: ['Online Educator', 'Python Mentor', 'MySQL Instructor', 'CBSE Computer Science Teacher', 'Aspiring ML & Data Science Professional'],
+  roles: ['AI Python Full-Stack Developer', 'Online Educator', 'Python Mentor', 'MySQL Instructor', 'CBSE Computer Science Teacher', 'Aspiring ML & Data Science Professional'],
   summary:
-    "Dedicated, results-driven educator with 14+ years of experience teaching Python, MySQL and Computer Science to CBSE Class 11 & 12 students. Founder of Sha Curriculum Spot, an online tuition centre with consistent 98%+ pass rates. I pair a B.E. in Computer Science (Anna University) with a knack for simplifying complex ideas. I'm actively upskilling in Machine Learning & Data Science and am open to remote roles in education, curriculum development, EdTech or the private sector.",
+    "Dedicated, results-driven educator with 14+ years of experience teaching Python, MySQL and Computer Science to CBSE Class 11 & 12 students. Founder of Sha Curriculum Spot, an online tuition centre with consistent 98%+ pass rates. I pair a B.E. in Computer Science (Anna University) with a knack for simplifying complex ideas. I'm actively upskilling in Machine Learning & Data Science and seeking work-from-home opportunities in Python and AI product development.",
+  workFromHomeRoles: [
+    'Python Full-Stack Developer',
+    'Prompt Engineer',
+    'AI Full-Stack Engineer / Developer',
+    'Applied AI Engineer (Product)',
+    'Python Backend Developer',
+    'Software Development Engineer (SDE - Python)',
+  ],
 }
 
 export const stats = [
@@ -44,6 +52,19 @@ export const experience = {
     'Delivered personalised one-on-one and group sessions on Python, MySQL and Python–MySQL interfacing.',
     'Provided homework support, test-preparation strategies and mock assessments to build student confidence.',
     'Kept strong student and parent communication to ensure steady academic progress.',
+  ],
+}
+
+export const trainingExperience = {
+  role: 'Integrated Full-Stack Python Intern',
+  org: 'AI Python Full-Stack Development Training',
+  period: '5 Months',
+  type: 'Industry Project-Based Internship',
+  points: [
+    'Completed a five-month integrated internship alongside AI Python Full-Stack Development training.',
+    'Worked on multiple industry-oriented projects to develop full-stack Python applications.',
+    'Built responsive landing pages and e-commerce websites as part of project-based training.',
+    'Learned to translate built-in business requirements into practical web application features and user flows.',
   ],
 }
 

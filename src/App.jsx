@@ -5,7 +5,7 @@ import {
   Heart, ShoppingCart, Building2, Utensils, Menu, X, ArrowDown, Sparkles, CheckCircle2, Code2, BookOpen, FolderGit2,
 } from 'lucide-react'
 import {
-  RESUME_URL, PHOTO_URL, GITHUB_PROFILE_URL, profile, stats, skills, experience, projects, githubRepositories, education,
+  RESUME_URL, PHOTO_URL, GITHUB_PROFILE_URL, profile, stats, skills, experience, trainingExperience, projects, githubRepositories, education,
   certifications, papers, academicProjects, highlights,
 } from './data.js'
 
@@ -124,7 +124,7 @@ function Hero() {
         <div>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-4 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-sm text-brand-200">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
-            Open to remote opportunities
+            Open to work-from-home opportunities
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="font-display text-5xl font-extrabold leading-tight text-white sm:text-6xl lg:text-7xl">
             Hi, I'm <span className="gradient-text animate-shimmer">Sharmila Banu</span>
@@ -135,6 +135,14 @@ function Hero() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
             14+ years of turning complex Computer Science concepts into confident exam results. Founder of Sha Curriculum Spot, with a <strong className="text-white">98%+ pass rate</strong>.
           </motion.p>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-6 max-w-2xl rounded-2xl border border-emerald-300/20 bg-emerald-400/5 p-4">
+            <p className="text-sm font-semibold text-emerald-200">Looking for work-from-home opportunities as a</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {profile.workFromHomeRoles.map((role) => (
+                <span key={role} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200">{role}</span>
+              ))}
+            </div>
+          </motion.div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap items-center gap-4">
             <a href={RESUME_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-emerald-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/30 transition hover:scale-105">
               <FileText size={18} /> View Resume
@@ -250,6 +258,7 @@ function Skills() {
 
 function Experience() {
   const e = experience
+  const internship = trainingExperience
   return (
     <section id="experience" className="px-5 py-20">
       <div className="mx-auto max-w-4xl">
@@ -275,6 +284,27 @@ function Experience() {
               <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-red-500/15 px-4 py-2 text-sm font-medium text-red-300">
                 <PlayCircle size={16} /> Creator of the TechBox 247 YouTube channel
               </span>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal i={1} className="mt-8">
+          <div className="relative border-l-2 border-emerald-500/40 pl-8">
+            <span className="absolute -left-[11px] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 ring-4 ring-forest-950"><span className="h-2 w-2 animate-ping rounded-full bg-white" /></span>
+            <div className="glass rounded-3xl p-6 sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="flex items-center gap-2 font-display text-2xl font-bold text-white"><Briefcase size={22} className="text-emerald-300" /> {internship.role}</h3>
+                  <p className="mt-1 text-emerald-200">{internship.org} Â· <span className="text-slate-400">{internship.type}</span></p>
+                </div>
+                <span className="rounded-full bg-emerald-500/20 px-4 py-1 text-sm font-medium text-emerald-200">{internship.period}</span>
+              </div>
+              <ul className="mt-6 space-y-3">
+                {internship.points.map((point, i) => (
+                  <motion.li key={point} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="flex gap-3 text-slate-300">
+                    <CheckCircle2 size={18} className="mt-1 shrink-0 text-emerald-400" /> <span>{point}</span>
+                  </motion.li>
+                ))}
+              </ul>
             </div>
           </div>
         </Reveal>
