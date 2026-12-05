@@ -2,14 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring, useInView, animate } from 'framer-motion'
 import {
   FileText, Download, Mail, ExternalLink, GraduationCap, Briefcase, Award, PlayCircle,
-  Heart, ShoppingCart, Building2, Utensils, Menu, X, ArrowDown, Sparkles, CheckCircle2, Code2, BookOpen,
+  Heart, ShoppingCart, Building2, Utensils, Menu, X, ArrowDown, Sparkles, CheckCircle2, Code2, BookOpen, FolderGit2,
 } from 'lucide-react'
 import {
-  RESUME_URL, PHOTO_URL, profile, stats, skills, experience, projects, education,
+  RESUME_URL, PHOTO_URL, GITHUB_PROFILE_URL, profile, stats, skills, experience, projects, githubRepositories, education,
   certifications, papers, academicProjects, highlights,
 } from './data.js'
 
 const icons = { heart: Heart, cart: ShoppingCart, building: Building2, utensils: Utensils }
+
+const formatRepositoryName = (name) => name
+  .replace(/[-_]+/g, ' ')
+  .replace(/([a-z])(\d)/g, '$1 $2')
+  .replace(/(\d)([a-zA-Z])/g, '$1 $2')
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -307,6 +312,37 @@ function Projects() {
             )
           })}
         </div>
+
+        <Reveal className="mt-16">
+          <div className="mb-8 flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-300">Open source work</p>
+              <h3 className="mt-2 font-display text-3xl font-semibold text-white">GitHub Projects</h3>
+              <p className="mt-2 text-sm text-slate-400">Explore all {githubRepositories.length} public repositories and live demos.</p>
+            </div>
+            <a href={GITHUB_PROFILE_URL} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-brand-300/40 bg-brand-400/10 px-5 py-2.5 text-sm font-semibold text-brand-100 transition hover:-translate-y-0.5 hover:bg-brand-400/20">
+              <FolderGit2 size={17} /> View GitHub profile <ExternalLink size={15} />
+            </a>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {githubRepositories.map((repo, i) => (
+              <motion.div key={repo.name} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: Math.min(i * 0.025, 0.45) }} className="glass group flex min-h-44 flex-col rounded-2xl p-5 transition hover:-translate-y-1 hover:border-brand-400/50">
+                <div className="flex items-start justify-between gap-3">
+                  <FolderGit2 size={22} className="mt-0.5 shrink-0 text-brand-300" />
+                  <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-slate-300">{repo.language}</span>
+                </div>
+                <a href={repo.url} target="_blank" rel="noreferrer" className="mt-4 font-display text-lg font-semibold leading-snug text-white transition group-hover:text-brand-200">
+                  {formatRepositoryName(repo.name)}
+                </a>
+                <p className="mt-2 text-xs text-slate-500">github.com/sharmi-python-fullstack/{repo.name}</p>
+                <div className="mt-auto flex items-center gap-4 pt-5 text-sm font-semibold">
+                  <a href={repo.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-brand-300 transition hover:text-white">Source code <ExternalLink size={14} /></a>
+                  {repo.demo && <a href={repo.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-emerald-300 transition hover:text-white">Live demo <ExternalLink size={14} /></a>}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal className="mt-16">
           <h3 className="mb-6 text-center font-display text-2xl font-semibold text-white">Academic Projects</h3>
