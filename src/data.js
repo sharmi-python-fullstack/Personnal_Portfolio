@@ -21,7 +21,12 @@ export const stats = [
 
 export const skills = [
   { group: 'Programming & Databases', items: [['Python', 95], ['MySQL / SQL', 92], ['C / C++', 80], ['VB.NET', 75]] },
-  { group: 'Web Development (Ongoing)', ongoing: true, items: [['HTML', 0], ['CSS', 0], ['Bootstrap', 0], ['Tailwind CSS', 0], ['React', 0], ['Django', 0]] },
+  {
+    group: 'AI Python Full-Stack Development',
+    course: true,
+    items: ['HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'React.js', 'JavaScript', 'Python', 'MySQL', 'Django', 'Git', 'GitHub', 'Vercel', 'Render', 'PostgreSQL', 'SQLite'],
+    description: 'Upskilled through an AI Python Full-Stack Development course, building and deploying web applications end to end.',
+  },
   { group: 'Teaching & Pedagogy', items: [['CBSE Curriculum (CS)', 97], ['Online & Offline Tutoring', 96], ['Curriculum Design', 90], ['Study Material Creation', 92]] },
   { group: 'Tools & Platforms', items: [['MS Office Suite', 90], ['Google Workspace', 88], ['YouTube Content Creation', 85], ['Windows OS (XP–10)', 90]] },
 ]
@@ -137,6 +142,7 @@ export const education = [
 ]
 
 export const certifications = [
+  { name: 'AI Python Full-Stack Development', status: 'Certified' },
   { name: 'Machine Learning & Data Science — Certificate Course', status: 'In Progress' },
   { name: 'Cloud Computing Workshop', status: 'Seminar' },
   { name: 'Artificial Intelligence', status: 'Seminar' },

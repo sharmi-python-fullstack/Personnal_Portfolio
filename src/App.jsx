@@ -226,15 +226,15 @@ function Skills() {
             <Reveal key={g.group} i={i}>
               <div className="glass h-full rounded-3xl p-6">
                 <h3 className="mb-5 font-display text-xl font-semibold text-white">{g.group}</h3>
-                {g.ongoing ? (
+                {g.course ? (
                   <div className="flex flex-wrap gap-3">
-                    {g.items.map(([n]) => (
-                      <span key={n} className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-4 py-2 text-sm font-medium text-amber-100 transition hover:-translate-y-0.5 hover:bg-amber-300/20">
-                        <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-300 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-amber-300" /></span>
+                    {g.items.map((n) => (
+                      <span key={n} className="inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-300/10 px-4 py-2 text-sm font-medium text-emerald-100 transition hover:-translate-y-0.5 hover:bg-emerald-300/20">
+                        <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" /></span>
                         {n}
                       </span>
                     ))}
-                    <p className="mt-2 w-full text-xs text-slate-400">Currently learning and building projects with these.</p>
+                    <p className="mt-2 w-full text-xs leading-5 text-slate-400">{g.description}</p>
                   </div>
                 ) : (
                   <div className="space-y-4">{g.items.map(([n, l]) => <SkillBar key={n} name={n} level={l} />)}</div>
@@ -388,7 +388,7 @@ function Education() {
                 {certifications.map((c) => (
                   <li key={c.name} className="flex items-start justify-between gap-3 text-sm">
                     <span className="text-slate-300">{c.name}</span>
-                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs ${c.status === 'In Progress' ? 'bg-amber-400/20 text-amber-300' : 'bg-white/10 text-slate-300'}`}>{c.status}</span>
+                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs ${c.status === 'In Progress' ? 'bg-amber-400/20 text-amber-300' : c.status === 'Certified' ? 'bg-emerald-400/20 text-emerald-200' : 'bg-white/10 text-slate-300'}`}>{c.status}</span>
                   </li>
                 ))}
               </ul>
